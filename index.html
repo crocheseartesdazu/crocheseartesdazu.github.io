@@ -1,0 +1,142 @@
+<title>Links CAZ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Montserrat:wght@500;600;700&display=swap">
+<style>
+/* VOICE everyday, a small craft shop's front counter
+   IDEA the CAZ tag tied to a gift: a cream card with the logo, then the counter of best sellers
+   PICTURE the product photos themselves: botons and crochet keychains as tall cards
+   COLOUR creme ground, vinho for actions, sálvia for the custom-order band
+   TYPE Playfair Display + Montserrat (CAZ brand kit)
+   LAYOUT one centred phone column (max 480px) at every width; buttons first, products under */
+:root{color-scheme:light;--bg:#f3efe6;--paper:#faf6f0;--ink:#342623;--soft:#6e625e;--vinho:#742331;--vinho-2:#5a1b28;--on-vinho:#f5dfe1;--sal:#e2e8d6;--sal-2:#b7c4a3;--line:#d9d0c6}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:480px;margin:0 auto;padding-block:40px 48px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{text-align:center}
+.logo{width:220px;height:auto;margin:0 auto;display:block}
+.logo-dark{display:none}
+.tag{margin:20px 0 0;color:var(--vinho);font:italic 400 24px/1.3 "Playfair Display",Georgia,serif}
+.meta{margin:8px 0 0;font-size:14px;color:var(--soft)}
+.links{display:grid;gap:12px;margin-top:28px}
+.btn{display:flex;align-items:center;gap:14px;min-height:60px;padding:14px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);transition:transform .15s,border-color .15s}
+.btn:hover{border-color:var(--vinho);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:3px solid var(--vinho);outline-offset:3px}
+.btn svg{width:24px;height:24px;flex:none}
+.btn span{flex:1}
+.btn small{font-size:12px;font-weight:600;color:var(--soft)}
+.btn.main{background:var(--vinho);color:var(--on-vinho);border-color:var(--vinho)}
+.btn.main small{color:var(--on-vinho);opacity:.85}
+.btn.off{border-style:dashed;cursor:default}
+.btn.off:hover{transform:none;border-color:var(--line)}
+.chip{padding:5px 10px;border-radius:999px;background:var(--sal);font-size:12px;font-weight:600;font-style:normal;color:var(--ink);white-space:nowrap}
+.btn.yt{background:var(--paper);color:var(--vinho);border-color:var(--vinho)}
+.btn.yt:hover{background:var(--vinho);color:var(--on-vinho)}
+.btn .sub{display:block;font-size:13px;font-weight:500;color:var(--soft);margin-top:2px}
+.chip.new{background:var(--vinho);color:var(--on-vinho)}
+.card.wide{grid-column:1/-1}
+.card.wide img{aspect-ratio:768/472}
+.new{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--vinho);color:var(--on-vinho)}
+.card.price{background:var(--vinho);color:var(--on-vinho);color:var(--on-vinho);border-color:var(--vinho)}
+.card.price.wide{display:grid;grid-template-columns:1fr 1fr}
+.card.price.wide img{aspect-ratio:3/4;height:100%}
+.card.price .top{padding-bottom:16px!important;padding:18px 16px 0;aspect-ratio:auto;display:flex;flex-direction:column;gap:4px;flex:none}
+.card.price .big{font:500 40px/1 "Playfair Display",Georgia,serif}
+.card.price .big span{font-size:18px}
+.card.price .tier{font-size:13px;font-weight:600;margin-top:6px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--on-vinho) 16%,transparent)}
+.card.price p,.card.price a,.card.price b{color:var(--on-vinho)}
+.card.price .top a{margin-top:auto}
+.feira{margin:28px 0 0;padding:6px;border-radius:22px;border:2px dashed var(--vinho)}
+.feira p{margin:0;min-height:240px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:28px 22px;border-radius:16px;color:#fff;font-size:15px;line-height:1.55;text-shadow:0 1px 6px rgba(0,0,0,.35);background:linear-gradient(rgba(90,27,40,.5),rgba(90,27,40,.62)),url(feira.jpg) 50% 50%/cover}
+.feira b{font:500 22px/1.2 "Playfair Display",Georgia,serif;color:#fff}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.cats li{padding:7px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--sal-2);font-size:13px;font-weight:600}
+.custom .steps{display:grid;gap:10px;margin:0 0 18px;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;font-size:14px;counter-increment:s}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--vinho);color:var(--on-vinho);display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps b{display:block;font-size:15px}
+h2{margin:44px 0 6px;color:var(--vinho);font:500 28px/1.15 "Playfair Display",Georgia,serif}
+.lead{margin:0;color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.card{background:var(--paper);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.card div{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card b{font-size:15px;line-height:1.3}
+.pr{font:500 24px/1 "Playfair Display",Georgia,serif;color:var(--vinho)}
+.pr small{font:600 12px/1.3 Montserrat,sans-serif;color:var(--soft);display:block;margin-top:4px}
+.pr2{font-size:13px;font-weight:600;padding:7px 10px;border-radius:10px;background:var(--sal);color:var(--ink);align-self:flex-start}
+.card p{margin:0;font-size:13px;color:var(--soft);flex:1}
+.card a{font-size:13px;font-weight:700;color:var(--vinho);text-decoration:none;min-height:32px;display:flex;align-items:center}
+.card a:hover{text-decoration:underline}
+.custom{margin-top:28px;padding:22px 22px 24px;border-radius:24px;background:var(--sal)}
+.custom h3{margin:0;color:var(--vinho);font:500 22px/1.2 "Playfair Display",Georgia,serif}
+.custom p{margin:8px 0 14px;font-size:14px;color:var(--soft)}
+.custom ol{margin:0 0 16px;padding-left:20px;font-size:14px}
+.custom li{margin:4px 0}
+footer{margin-top:36px;text-align:center;font-size:13px;color:var(--soft)}
+footer p{margin:4px 0}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+
+<div class="wrap">
+<header>
+<img class="logo logo-light" src="logo-vinho.png" alt="CAZ Crochês e Artes da Zu">
+<p class="tag">Crochê, botons e presentes feitos à mão.</p>
+<p class="meta">São Leopoldo (RS) · enviamos para todo o Brasil</p>
+</header>
+
+<nav class="links" aria-label="Links da CAZ">
+<a class="btn main" href="https://wa.me/5551993023086?text=Ol%C3%A1%2C%20Zu!%20Vim%20pelo%20Instagram%20e%20quero%20fazer%20uma%20encomenda." target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .8a4 4 0 0 1-2.1-2.1l.8-1-1-2L9 9.5z"/></svg>
+<span>Encomendar pelo WhatsApp</span></a>
+
+<a class="btn off" id="loja" href="#loja" aria-disabled="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.2 10.2a1 1 0 0 1-1 .8H6.2a1 1 0 0 1-1-.8L4 9z"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2"/></svg>
+<span>Loja online</span><em class="chip">em breve</em></a>
+
+<a class="btn yt" href="https://www.youtube.com/@robsomelua" target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8L10 9.2z"/></svg>
+<span>Segue nosso canal no YouTube</span></a>
+
+<a class="btn" href="https://www.instagram.com/crocheseartesdazu" target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>
+<span>Instagram @crocheseartesdazu</span></a>
+</nav>
+
+<section aria-labelledby="mais">
+<h2 id="mais">Os mais pedidos</h2>
+<p class="lead">Presentes pequenos, prontos para encantar.</p>
+<div class="grid">
+<article class="card wide"><img src="pintinhos.jpg" alt="Dez chaveiros de pintinho em crochê, em cores e estilos diferentes"><div><span class="new">Novidade</span><b>Coleção Pintinho Surpresas</b><p>10 modelos diferentes em crochê. Pequenos no tamanho, grandes no encanto. Qual será o seu?</p><a href="https://wa.me/5551993023086?text=Ol%C3%A1%2C%20Zu!%20Quero%20um%20pintinho%20da%20Cole%C3%A7%C3%A3o%20Pintinho%20Surpresas." target="_blank" rel="noopener">Quero o meu pintinho →</a></div></article>
+<article class="card"><img src="capivara.jpg" alt="Três chaveiros de capivara em crochê"><div><b>Chaveiro capivara</b><p>Em crochê, feito à mão, em três cores.</p><span class="pr">R$ 27,99<small>a unidade</small></span><span class="pr2">Melhor valor: kit com 3 por R$ 79,77 (5% off)</span><a href="https://wa.me/5551993023086?text=Ol%C3%A1%2C%20Zu!%20Quero%20o%20chaveiro%20de%20capivara%20em%20croch%C3%AA." target="_blank" rel="noopener">Pedir este →</a></div></article>
+<article class="card"><img src="chaveiro-cuia.jpg" alt="Chaveiro de cuia de chimarrão em crochê rosa e verde"><div><b>Chaveiro cuia</b><p>Cuia de chimarrão em crochê.</p><span class="pr">R$ 29,99<small>a unidade</small></span><span class="pr2">Opção: troque as cores</span><a href="https://wa.me/5551993023086?text=Ol%C3%A1%2C%20Zu!%20Quero%20o%20chaveiro%20de%20cuia%20em%20croch%C3%AA." target="_blank" rel="noopener">Pedir este →</a></div></article>
+<article class="card price wide"><img src="botons.jpg" alt="Botons de personagens variados: anime, frases de amor, Sanrio e desenhos"><div class="top"><b>Botons</b><p>Personagens variados</p><span class="big">R$ 18<span>,00</span></span><span class="tier">4 botons: você escolhe os personagens</span><a href="https://wa.me/5551993023086?text=Ol%C3%A1%2C%20Zu!%20Quero%204%20botons%20por%20R%24%2018%2C00.%20Quais%20personagens%20tem%3F" target="_blank" rel="noopener">Escolher meus botons →</a></div></article>
+<article class="card price wide"><img src="cartinhas.jpg" alt="Quatro cartinhas de exemplo: anime, BLACKPINK, BTS e Jungkook"><div class="top"><b>Cartinhas</b><p>Personagens variados</p><span class="big">R$ 2<span>,00</span></span><span class="tier">A partir de 20 unid.: R$ 1,00 cada</span><a href="https://wa.me/5551993023086?text=Ol%C3%A1%2C%20Zu!%20Quero%20saber%20sobre%20as%20cartinhas." target="_blank" rel="noopener">Pedir cartinhas →</a></div></article>
+</div>
+</section>
+
+<section class="custom" aria-labelledby="pers">
+<h3 id="pers">Quer com a sua cara?</h3>
+<p>Personalizamos para presente, turmas, equipes, aniversários e eventos.</p>
+<ul class="cats" aria-label="O que personalizamos">
+<li>Botons</li><li>Chaveiros</li><li>Lembrancinhas</li><li>Papelaria</li>
+</ul>
+<ol class="steps">
+<li><span><b>Escolha o tema</b>Nome, frase, foto, data ou personagem.</span></li>
+<li><span><b>Diga sua ideia</b>Conte o que imaginou e quantas unidades precisa.</span></li>
+<li><span><b>Peça a dica ideal</b>A gente sugere o melhor modelo para a sua ocasião.</span></li>
+</ol>
+<a class="btn main" href="https://wa.me/5551993023086?text=Ol%C3%A1%2C%20Zu!%20Quero%20fazer%20um%20pedido%20personalizado." target="_blank" rel="noopener"><span>Pedir personalizado</span><small>WhatsApp</small></a>
+</section>
+
+<div class="feira"><p role="note"><b>Eventos e feiras da região metropolitana</b><span>As melhores condições estão nas nossas feiras. <a href="https://www.instagram.com/crocheseartesdazu" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Siga a gente no Instagram</a> para ficar por dentro de todas as datas.</span></p></div>
+<footer>
+<p>CAZ · Crochês e Artes da Zu</p>
+<p>Feito à mão, ponto a ponto.</p>
+</footer>
+</div>
+
+<script>
+{const l=document.getElementById('loja');l.addEventListener('click',e=>{if(l.getAttribute('aria-disabled')==='true')e.preventDefault();});}
+</script>
